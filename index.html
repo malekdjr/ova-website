@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OVA DIGITAL | Engine of Digital Success</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandPurple: '#2E0249',
+                        brandDeep: '#180028',
+                        brandNeon: '#CCFF00',
+                        brandNeonAlt: '#A2FF00',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/css">
+        body {
+            background-color: #180028;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: move 20s infinite alternate;
+        }
+        .orb-1 { width: 500px; height: 500px; background: #2E0249; top: -10%; left: -10%; }
+        .orb-2 { width: 400px; height: 400px; background: #CCFF00; bottom: 10%; right: -5%; animation-duration: 25s; opacity: 0.15; }
+        .orb-3 { width: 300px; height: 300px; background: #4e067a; top: 40%; left: 30%; animation-duration: 15s; }
+
+        @keyframes move {
+            from { transform: translate(0, 0) scale(1); }
+            to { transform: translate(50px, 100px) scale(1.1); }
+        }
+
+        /* Enhanced Glassmorphism Card */
+        .service-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(204, 255, 0, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: 0.6s;
+        }
+
+        .service-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .service-card:hover {
+            border-color: #CCFF00;
+            box-shadow: 0 0 30px rgba(204, 255, 0, 0.15);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .neon-text {
+            color: #CCFF00;
+            text-shadow: 0 0 15px rgba(204, 255, 0, 0.4);
+        }
+
+        .btn-neon {
+            background-color: #CCFF00;
+            color: #180028;
+            box-shadow: 0 0 0 rgba(204, 255, 0, 0);
+            transition: all 0.3s ease;
+        }
+
+        .btn-neon:hover {
+            box-shadow: 0 0 30px #CCFF00;
+            transform: translateY(-2px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #180028; }
+        ::-webkit-scrollbar-thumb { background: #2E0249; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #CCFF00; }
+    </style>
+</head>
+<body class="font-sans antialiased">
+
+    <!-- Background Animation Orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Header -->
+    <header class="fixed w-full z-50 bg-brandDeep/80 backdrop-blur-lg border-b border-white/5">
+        <div class="max-w-7xl mx-auto px-6 py-5 flex justify-between items-center">
+            <div class="flex items-center">
+                <img src="logo.png" alt="OVA DIGITAL" class="h-10 w-auto" onerror="this.innerHTML='<span class=\'text-2xl font-extrabold tracking-tighter uppercase\'>OVA <span class=\'text-brandNeon\'>DIGITAL</span></span>'; this.outerHTML=this.innerHTML;">
+            </div>
+            
+            <nav class="hidden md:flex space-x-10 font-bold uppercase tracking-widest text-sm">
+                <a href="#services" class="hover:text-brandNeon transition">Services</a>
+                <a href="#contact" class="hover:text-brandNeon transition">Contact</a>
+            </nav>
+
+            <button class="md:hidden text-brandNeon" id="mobile-menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center pt-20 px-6">
+        <div class="max-w-7xl mx-auto w-full">
+            <div class="max-w-4xl">
+                <h1 class="text-6xl lg:text-8xl font-extrabold leading-none mb-8">
+                    FUTURE <br>
+                    <span class="neon-text italic">DEFINED.</span>
+                </h1>
+                <p class="text-xl lg:text-2xl text-gray-300 mb-12 max-w-2xl uppercase tracking-[0.2em] font-light leading-relaxed">
+                    we are the <span class="text-brandNeon font-bold">engine</span> behind your digital success
+                </p>
+                <div>
+                    <a href="#services" class="btn-neon px-12 py-5 rounded-full font-extrabold text-lg inline-block uppercase tracking-tighter">
+                        Get Started
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-32 px-6 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="mb-20">
+                <h2 class="text-5xl lg:text-7xl font-extrabold mb-6">OUR <span class="text-brandNeon">15 SERVICES</span></h2>
+                <div class="h-2 w-32 bg-brandNeon rounded-full"></div>
+            </div>
+
+            <!-- Grid: 3 Columns on Desktop -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                
+                <!-- Service Card Template -->
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="search" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">SEO</h3>
+                    <p class="text-gray-400 font-light">Dominating search landscapes with data-driven optimization.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="pen-tool" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Content Creation</h3>
+                    <p class="text-gray-400 font-light">Compelling narratives that convert and engage audiences.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="share-2" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">SMM</h3>
+                    <p class="text-gray-400 font-light">Strategic social media management and growth.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="code" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Web Development</h3>
+                    <p class="text-gray-400 font-light">High-performance, scalable web architectures.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="smartphone" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Mobile App Development</h3>
+                    <p class="text-gray-400 font-light">iOS and Android solutions with seamless UX.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="monitor" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Desktop App Development</h3>
+                    <p class="text-gray-400 font-light">Powerful native applications for enterprise needs.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="award" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Branding Design</h3>
+                    <p class="text-gray-400 font-light">Visual identities that define market leaders.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="layout" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Social Media Design</h3>
+                    <p class="text-gray-400 font-light">Cutting-edge visuals for all digital platforms.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="layers" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">UI/UX Design</h3>
+                    <p class="text-gray-400 font-light">User-centric interfaces built for interaction.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="video" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Video Editing</h3>
+                    <p class="text-gray-400 font-light">Cinematic storytelling and post-production.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="zap" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Motion Graphics</h3>
+                    <p class="text-gray-400 font-light">Bringing static designs to life with fluid motion.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="mic" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Voice Over</h3>
+                    <p class="text-gray-400 font-light">Professional audio narration for global brands.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="box" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">3D Modeling</h3>
+                    <p class="text-gray-400 font-light">Hyper-realistic 3D assets and environments.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="sparkles" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">VFX & 3D Animation</h3>
+                    <p class="text-gray-400 font-light">Visual effects that push the boundaries of reality.</p>
+                </div>
+
+                <div class="service-card p-10 rounded-3xl group">
+                    <div class="mb-8 p-4 bg-brandNeon/10 w-fit rounded-2xl group-hover:bg-brandNeon transition-colors duration-500">
+                        <i data-lucide="target" class="w-12 h-12 text-brandNeon group-hover:text-brandDeep"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2 uppercase tracking-tight">Meta Ads</h3>
+                    <p class="text-gray-400 font-light">ROI-focused advertising on the Meta ecosystem.</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact CTA -->
+    <section id="contact" class="py-24 px-6 border-t border-white/5">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl lg:text-5xl font-extrabold mb-8 uppercase italic">Ready to start your <span class="text-brandNeon">Evolution?</span></h2>
+            <a href="https://wa.me/213784463883" class="btn-neon px-12 py-5 rounded-full font-extrabold text-lg inline-block uppercase tracking-tighter">
+                Contact Us
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 px-6 bg-brandDeep">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-8">
+            <div>
+                <span class="text-2xl font-extrabold tracking-tighter uppercase">OVA <span class="text-brandNeon">DIGITAL</span></span>
+                <p class="text-gray-500 mt-2 text-sm uppercase tracking-widest">© 2026 OVA DIGITAL. All rights reserved.</p>
+            </div>
+            
+            <div class="flex space-x-8">
+                <a href="https://www.instagram.com/ovaadigital/" class="text-white hover:text-brandNeon transition transform hover:scale-125">
+                    <i data-lucide="instagram"></i>
+                </a>
+                <a href="https://www.linkedin.com/company/ova-digitall/about/?viewAsMember=true" class="text-white hover:text-brandNeon transition transform hover:scale-125">
+                    <i data-lucide="linkedin"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile menu toggle
+        const btn = document.getElementById('mobile-menu-btn');
+        btn.addEventListener('click', () => {
+            const nav = document.querySelector('nav');
+            nav.classList.toggle('hidden');
+            nav.classList.toggle('flex');
+            nav.classList.toggle('flex-col');
+            nav.classList.toggle('absolute');
+            nav.classList.toggle('top-20');
+            nav.classList.toggle('left-0');
+            nav.classList.toggle('w-full');
+            nav.classList.toggle('bg-brandDeep');
+            nav.classList.toggle('p-10');
+        });
+    </script>
+</body>
+</html>
